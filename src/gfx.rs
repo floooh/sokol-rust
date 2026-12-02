@@ -242,6 +242,8 @@ pub enum PixelFormat {
     Rgba32f,
     Depth,
     DepthStencil,
+    Depth16,
+    Depth32f,
     Bc1Rgba,
     Bc2Rgba,
     Bc3Rgba,
