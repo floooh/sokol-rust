@@ -3700,6 +3700,8 @@ pub enum LogItem {
     ValidateBeginpassColorattachmentviewSizes,
     ValidateBeginpassColorattachmentviewSamplecount,
     ValidateBeginpassColorattachmentviewSamplecountsEqual,
+    ValidateBeginpassColorattachmentviewIntClearvalueRange,
+    ValidateBeginpassColorattachmentviewIntClearvalueFraction,
     ValidateBeginpassResolveattachmentviewNoColorattachmentview,
     ValidateBeginpassResolveattachmentviewAlive,
     ValidateBeginpassResolveattachmentviewValid,
