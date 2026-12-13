@@ -3790,7 +3790,6 @@ pub enum LogItem {
     ValidateAuPipelineValid,
     ValidateAuPipelineShaderAlive,
     ValidateAuPipelineShaderValid,
-    ValidateAuNoUniformblockAtSlot,
     ValidateAuSize,
     ValidateDrawRenderpassExpected,
     ValidateDrawBaseelementGeZero,
