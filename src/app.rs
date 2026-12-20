@@ -1237,6 +1237,7 @@ pub mod ffi {
         pub fn sapp_get_num_dropped_files() -> i32;
         pub fn sapp_get_dropped_file_path(index: i32) -> *const core::ffi::c_char;
         pub fn sapp_run(desc: *const Desc);
+        pub fn sapp_get_platform_window() -> *const core::ffi::c_void;
         pub fn sapp_egl_get_display() -> *const core::ffi::c_void;
         pub fn sapp_egl_get_context() -> *const core::ffi::c_void;
         pub fn sapp_html5_ask_leave_site(ask: bool);
@@ -1416,6 +1417,10 @@ pub fn get_dropped_file_path(index: i32) -> &'static str {
 #[inline]
 pub fn run(desc: &Desc) {
     unsafe { ffi::sapp_run(desc) }
+}
+#[inline]
+pub fn get_platform_window() -> *const core::ffi::c_void {
+    unsafe { ffi::sapp_get_platform_window() }
 }
 #[inline]
 pub fn egl_get_display() -> *const core::ffi::c_void {
