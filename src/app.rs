@@ -1001,6 +1001,21 @@ impl Default for AndroidDesc {
 }
 #[repr(C)]
 #[derive(Copy, Clone, Debug)]
+pub struct X11Desc {
+    pub native_event_cb: Option<extern "C" fn(*const core::ffi::c_void) -> bool>,
+}
+impl X11Desc {
+    pub const fn new() -> Self {
+        Self { native_event_cb: None }
+    }
+}
+impl Default for X11Desc {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Debug)]
 pub struct Desc {
     pub init_cb: Option<extern "C" fn()>,
     pub frame_cb: Option<extern "C" fn()>,
@@ -1037,6 +1052,7 @@ pub struct Desc {
     pub html5: Html5Desc,
     pub ios: IosDesc,
     pub android: AndroidDesc,
+    pub x11: X11Desc,
 }
 impl Desc {
     pub const fn new() -> Self {
@@ -1076,6 +1092,7 @@ impl Desc {
             html5: Html5Desc::new(),
             ios: IosDesc::new(),
             android: AndroidDesc::new(),
+            x11: X11Desc::new(),
         }
     }
 }
