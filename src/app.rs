@@ -501,6 +501,8 @@ pub enum LogItem {
     AndroidNativeActivityCreateSuccess,
     AndroidChoreographerEnabled,
     AndroidChoreographerUnavailable,
+    AndroidEglNoMsaaConfigs,
+    AndroidEglNoConfigs,
     WgpuDeviceLost,
     WgpuDeviceLog,
     WgpuDeviceUncapturedError,
@@ -1271,6 +1273,7 @@ pub mod ffi {
         pub fn sapp_x11_get_display() -> *const core::ffi::c_void;
         pub fn sapp_android_get_native_activity() -> *const core::ffi::c_void;
         pub fn sapp_android_get_native_window() -> *const core::ffi::c_void;
+        pub fn sapp_android_get_asset_manager() -> *const core::ffi::c_void;
     }
 }
 #[inline]
@@ -1502,4 +1505,8 @@ pub fn android_get_native_activity() -> *const core::ffi::c_void {
 #[inline]
 pub fn android_get_native_window() -> *const core::ffi::c_void {
     unsafe { ffi::sapp_android_get_native_window() }
+}
+#[inline]
+pub fn android_get_asset_manager() -> *const core::ffi::c_void {
+    unsafe { ffi::sapp_android_get_asset_manager() }
 }

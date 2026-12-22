@@ -15,7 +15,6 @@ fn c_char_ptr_to_rust_str(c_char_ptr: *const core::ffi::c_char) -> &'static str 
 pub enum LogItem {
     Ok,
     MallocFailed,
-    FilePathUtf8DecodingFailed,
     SendQueueFull,
     RequestChannelIndexTooBig,
     RequestPathIsNull,
@@ -99,10 +98,26 @@ impl Default for Allocator {
 }
 #[repr(C)]
 #[derive(Copy, Clone, Debug)]
+pub struct AndroidDesc {
+    pub asset_manager: *const core::ffi::c_void,
+}
+impl AndroidDesc {
+    pub const fn new() -> Self {
+        Self { asset_manager: core::ptr::null() }
+    }
+}
+impl Default for AndroidDesc {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Debug)]
 pub struct Desc {
     pub max_requests: u32,
     pub num_channels: u32,
     pub num_lanes: u32,
+    pub android: AndroidDesc,
     pub allocator: Allocator,
     pub logger: Logger,
 }
@@ -112,6 +127,7 @@ impl Desc {
             max_requests: 0,
             num_channels: 0,
             num_lanes: 0,
+            android: AndroidDesc::new(),
             allocator: Allocator::new(),
             logger: Logger::new(),
         }
