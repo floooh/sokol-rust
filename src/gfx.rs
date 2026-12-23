@@ -2409,6 +2409,8 @@ pub struct TraceHooks {
     pub apply_pipeline: Option<extern "C" fn(Pipeline, *mut core::ffi::c_void)>,
     pub apply_bindings: Option<extern "C" fn(*const Bindings, *mut core::ffi::c_void)>,
     pub apply_uniforms: Option<extern "C" fn(i32, *const Range, *mut core::ffi::c_void)>,
+    pub apply_stencil_ref: Option<extern "C" fn(u8, *mut core::ffi::c_void)>,
+    pub apply_blend_color: Option<extern "C" fn(Color, *mut core::ffi::c_void)>,
     pub draw: Option<extern "C" fn(i32, i32, i32, *mut core::ffi::c_void)>,
     pub draw_ex: Option<extern "C" fn(i32, i32, i32, i32, i32, *mut core::ffi::c_void)>,
     pub draw_indirect: Option<extern "C" fn(Buffer, i32, *mut core::ffi::c_void)>,
@@ -2481,6 +2483,8 @@ impl TraceHooks {
             apply_pipeline: None,
             apply_bindings: None,
             apply_uniforms: None,
+            apply_stencil_ref: None,
+            apply_blend_color: None,
             draw: None,
             draw_ex: None,
             draw_indirect: None,
@@ -3181,6 +3185,8 @@ pub struct FrameStats {
     pub num_apply_viewport: u32,
     pub num_apply_scissor_rect: u32,
     pub num_apply_pipeline: u32,
+    pub num_apply_stencil_ref: u32,
+    pub num_apply_blend_color: u32,
     pub num_apply_bindings: u32,
     pub num_apply_uniforms: u32,
     pub num_draw: u32,
@@ -3221,6 +3227,8 @@ impl FrameStats {
             num_apply_viewport: 0,
             num_apply_scissor_rect: 0,
             num_apply_pipeline: 0,
+            num_apply_stencil_ref: 0,
+            num_apply_blend_color: 0,
             num_apply_bindings: 0,
             num_apply_uniforms: 0,
             num_draw: 0,
@@ -3791,6 +3799,12 @@ pub enum LogItem {
     ValidateAuPipelineShaderAlive,
     ValidateAuPipelineShaderValid,
     ValidateAuSize,
+    ValidateAsrefRenderpassExpected,
+    ValidateAsrefNoPipeline,
+    ValidateAsrefPipelineAlive,
+    ValidateAbcRenderpassExpected,
+    ValidateAbcNoPipeline,
+    ValidateAbcPipelineAlive,
     ValidateDrawRenderpassExpected,
     ValidateDrawBaseelementGeZero,
     ValidateDrawNumelementsGeZero,
@@ -4664,6 +4678,8 @@ pub mod ffi {
         pub fn sg_apply_pipeline(pip: Pipeline);
         pub fn sg_apply_bindings(bindings: *const Bindings);
         pub fn sg_apply_uniforms(ub_slot: usize, data: *const Range);
+        pub fn sg_apply_stencil_ref(sref: u8);
+        pub fn sg_apply_blend_color(color: Color);
         pub fn sg_draw(base_element: usize, num_elements: usize, num_instances: usize);
         pub fn sg_draw_ex(
             base_element: i32,
@@ -4917,6 +4933,14 @@ pub fn apply_bindings(bindings: &Bindings) {
 #[inline]
 pub fn apply_uniforms(ub_slot: usize, data: &Range) {
     unsafe { ffi::sg_apply_uniforms(ub_slot, data) }
+}
+#[inline]
+pub fn apply_stencil_ref(sref: u8) {
+    unsafe { ffi::sg_apply_stencil_ref(sref) }
+}
+#[inline]
+pub fn apply_blend_color(color: Color) {
+    unsafe { ffi::sg_apply_blend_color(color) }
 }
 #[inline]
 pub fn draw(base_element: usize, num_elements: usize, num_instances: usize) {

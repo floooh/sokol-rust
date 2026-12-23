@@ -199,6 +199,8 @@ pub mod ffi {
         pub fn scb_apply_pipeline(cb: Cmdbuf, pip: sg::Pipeline);
         pub fn scb_apply_bindings(cb: Cmdbuf, bindings: *const sg::Bindings);
         pub fn scb_apply_uniforms(cb: Cmdbuf, ub_slot: i32, data: *const sg::Range);
+        pub fn scb_apply_stencil_ref(cb: Cmdbuf, sref: u8);
+        pub fn scb_apply_blend_color(cb: Cmdbuf, color: sg::Color);
         pub fn scb_draw(cb: Cmdbuf, base_element: i32, num_elements: i32, num_instances: i32);
         pub fn scb_draw_ex(
             cb: Cmdbuf,
@@ -266,6 +268,14 @@ pub fn apply_bindings(cb: Cmdbuf, bindings: &sg::Bindings) {
 #[inline]
 pub fn apply_uniforms(cb: Cmdbuf, ub_slot: i32, data: &sg::Range) {
     unsafe { ffi::scb_apply_uniforms(cb, ub_slot, data) }
+}
+#[inline]
+pub fn apply_stencil_ref(cb: Cmdbuf, sref: u8) {
+    unsafe { ffi::scb_apply_stencil_ref(cb, sref) }
+}
+#[inline]
+pub fn apply_blend_color(cb: Cmdbuf, color: sg::Color) {
+    unsafe { ffi::scb_apply_blend_color(cb, color) }
 }
 #[inline]
 pub fn draw(cb: Cmdbuf, base_element: i32, num_elements: i32, num_instances: i32) {
