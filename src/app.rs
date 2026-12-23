@@ -541,6 +541,8 @@ pub enum LogItem {
     VulkanSwapchainBindImageMemoryFailed,
     VulkanAcquireNextImageFailed,
     VulkanQueuePresentFailed,
+    VulkanWaitForFenceFailed,
+    VulkanFrameDoneSubmitFailed,
     ImageDataSizeMismatch,
     DroppedFilePathTooLong,
     ClipboardStringTooBig,
