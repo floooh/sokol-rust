@@ -2572,10 +2572,11 @@ pub struct ImageInfo {
     pub slot: SlotInfo,
     pub num_slots: i32,
     pub active_slot: i32,
+    pub has_content: bool,
 }
 impl ImageInfo {
     pub const fn new() -> Self {
-        Self { slot: SlotInfo::new(), num_slots: 0, active_slot: 0 }
+        Self { slot: SlotInfo::new(), num_slots: 0, active_slot: 0, has_content: false }
     }
 }
 impl Default for ImageInfo {
@@ -3779,6 +3780,7 @@ pub enum LogItem {
     ValidateAbndTexviewExpectedNonMultisampledImage,
     ValidateAbndTexviewExpectedFilterableImage,
     ValidateAbndTexviewExpectedDepthImage,
+    ValidateAbndTexviewImageNoContent,
     ValidateAbndSimgviewComputePassExpected,
     ValidateAbndSimgviewImagetypeMismatch,
     ValidateAbndSimgviewAccessformat,
